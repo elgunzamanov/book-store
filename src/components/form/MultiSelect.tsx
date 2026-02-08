@@ -21,7 +21,7 @@ const MultiSelect: React.FC<MultiSelectProps> = (
 		options,
 		value = [],
 		onChange,
-		disabled = false
+		disabled = false,
 	}
 ) => {
 	const [isOpen, setIsOpen] = useState(false);

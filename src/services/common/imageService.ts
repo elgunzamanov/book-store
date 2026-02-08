@@ -5,7 +5,7 @@ import {getAuthTokens} from "@/lib/tokens/client";
 
 export async function getAllNewImages(): Promise<Image[]> {
 	const {accessToken} = await getAuthTokens();
-	return axios.get(`/api/admin/images`, {
+	return axios.get(`/api/images`, {
 		headers: {
 			Authorization: accessToken
 		}
@@ -14,7 +14,7 @@ export async function getAllNewImages(): Promise<Image[]> {
 
 export async function getNewImages(currentPage: number, pageSize: number): Promise<ImageResponse> {
 	const {accessToken} = await getAuthTokens();
-	return axios.get(`/api/admin/images/page/${currentPage}`, {
+	return axios.get(`/api/images/page/${currentPage}`, {
 		params: {pageSize},
 		headers: {
 			Authorization: accessToken
@@ -25,7 +25,7 @@ export async function getNewImages(currentPage: number, pageSize: number): Promi
 export async function createImage(payload: FormData) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
-	return axios.post(`/api/admin/images`, payload, {
+	return axios.post(`/api/images`, payload, {
 		withCredentials: true,
 		headers: {
 			Authorization: accessToken,
@@ -38,7 +38,7 @@ export async function createImage(payload: FormData) {
 export async function updateImage(id: number, payload: FormData) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
-	return axios.put(`/api/admin/images/${id}`, payload, {
+	return axios.put(`/api/images/${id}`, payload, {
 		withCredentials: true,
 		headers: {
 			Authorization: accessToken,
@@ -51,7 +51,7 @@ export async function updateImage(id: number, payload: FormData) {
 export async function deleteImage(id: number | null) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
-	return axios.delete(`/api/admin/images/${id}`, {
+	return axios.delete(`/api/images/${id}`, {
 		withCredentials: true,
 		headers: {
 			Authorization: accessToken,

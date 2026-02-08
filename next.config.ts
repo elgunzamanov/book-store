@@ -18,15 +18,7 @@ const nextConfig: NextConfig = {
 		return [
 			{
 				source: "/api/:path*",
-				destination: `${process.env.API_BASE_URL}/auth/api/v1/:path*`,
-			},
-			{
-				source: "/api/:path*",
-				destination: `${process.env.API_BASE_URL}/users/api/v1/:path*`,
-			},
-			{
-				source: "/api/:path*",
-				destination: `${process.env.API_BASE_URL}/books/api/v1/:path*`,
+				destination: `${process.env.API_BASE_URL}/:path*`,
 			}
 		];
 	}

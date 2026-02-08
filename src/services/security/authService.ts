@@ -4,7 +4,7 @@ import {getAuthTokens} from "@/lib/tokens/client";
 export async function signinUser(username: string, password: string, keepMeSignedIn: boolean) {
 	const payload = {username, password, keepMeSignedIn};
 	return axios.post(
-		`/api/public/auth/signin`, payload, {
+		`/api/auth/signin`, payload, {
 			headers: {'Content-Type': 'application/json'},
 			withCredentials: true
 		}
@@ -14,7 +14,7 @@ export async function signinUser(username: string, password: string, keepMeSigne
 export async function verifyOtp(otp: string) {
 	const payload = {otp};
 	return axios.post(
-		`/api/public/auth/2fa/otp`, payload, {
+		`/api/auth/2fa/otp`, payload, {
 			headers: {'Content-Type': 'application/json'},
 			withCredentials: true
 		}
@@ -22,7 +22,7 @@ export async function verifyOtp(otp: string) {
 }
 
 export async function triggerCsrfToken() {
-	return axios.get(`/api/public/auth/csrf-token`, {
+	return axios.get(`/api/auth/csrf-token`, {
 		withCredentials: true
 	});
 }
