@@ -72,7 +72,7 @@ const AuthorTable = () => {
 						<TablePageSizeSelector pageSize={pageSize} onChange={handlePageSizeChange}/>
 						
 						<SearchBar
-							placeholder="Search by First Name or Last Name or both"
+							placeholder="Search by firstname, lastname or both"
 							value={searchValue}
 							onChange={setSearchValue}
 							onSearch={() => {
@@ -96,42 +96,42 @@ const AuthorTable = () => {
 							<TableRow>
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									First Name
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Last Name
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Date of Birth
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Date of Death
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Nationality
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Actions
 								</TableCell>
@@ -141,23 +141,23 @@ const AuthorTable = () => {
 						<TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
 							{data?.content?.map((author: Author) => (
 								<TableRow key={author.id} className="divide-x divide-gray-200 dark:divide-white/[0.05]">
-									<TableCell className="px-5 py-3 text-gray-500 text-start dark:text-gray-400 sm:px-5">
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400 sm:px-5">
 										{author.firstName}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{author.lastName}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{author.dateOfBirth}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{author.dateOfDeath ?? 'Alive'}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{author.nationality}
 									</TableCell>
 									
@@ -181,7 +181,7 @@ const AuthorTable = () => {
 					<hr className="border-gray-200 dark:border-white/[0.05]"/>
 					
 					<div className="flex justify-between">
-						<div className="px-4 py-6 text-gray-500 text-start dark:text-gray-400">
+						<div className="px-4 py-6 text-gray-500 text-center dark:text-gray-400">
 							Showing {start} to {end} of {data?.totalElements ?? 0} entries
 						</div>
 						

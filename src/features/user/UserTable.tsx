@@ -72,7 +72,7 @@ const UserTable = () => {
 						<TablePageSizeSelector pageSize={pageSize} onChange={handlePageSizeChange}/>
 						
 						<SearchBar
-							placeholder="Search by Email"
+							placeholder="Search by email"
 							value={searchValue}
 							onChange={setSearchValue}
 							onSearch={() => {
@@ -90,49 +90,49 @@ const UserTable = () => {
 							<TableRow>
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									First Name
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Last Name
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Email
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Verified
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Enabled
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Roles
 								</TableCell>
 								
 								<TableCell
 									isHeader
-									className="px-5 py-3 font-bold text-gray-500 text-start text-theme-lg dark:text-gray-400"
+									className="px-5 py-3 font-bold text-gray-500 text-center text-theme-lg dark:text-gray-400"
 								>
 									Actions
 								</TableCell>
@@ -142,33 +142,33 @@ const UserTable = () => {
 						<TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
 							{data?.content?.map((user: User) => (
 								<TableRow key={user.id} className="divide-x divide-gray-200 dark:divide-white/[0.05]">
-									<TableCell className="px-5 py-3 text-gray-500 text-start dark:text-gray-400 sm:px-5">
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400 sm:px-5">
 										{user.firstName}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{user.lastName}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{user.email}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{user.isVerified
 											? <Badge color="success">Yes</Badge>
 											: <Badge color="error">No</Badge>
 										}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{user.isEnabled
 											? <Badge color="success">Yes</Badge>
 											: <Badge color="error">No</Badge>
 										}
 									</TableCell>
 									
-									<TableCell className="px-5 py-3 text-gray-500 text-start text-theme-md dark:text-gray-400">
+									<TableCell className="px-5 py-3 text-gray-500 text-center text-theme-md dark:text-gray-400">
 										{(user?.roles?.length ?? 0) > 0
 											? user.roles.map((role, idx) => (
 												<div key={idx} className="m-1">
@@ -201,7 +201,7 @@ const UserTable = () => {
 					<hr className="border-gray-200 dark:border-white/[0.05]"/>
 					
 					<div className="flex justify-between">
-						<div className="px-4 py-6 text-gray-500 text-start dark:text-gray-400">
+						<div className="px-4 py-6 text-gray-500 text-center dark:text-gray-400">
 							Showing {start} to {end} of {data?.totalElements ?? 0} entries
 						</div>
 						

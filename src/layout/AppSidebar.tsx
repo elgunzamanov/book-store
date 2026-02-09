@@ -7,11 +7,9 @@ import {usePathname} from "next/navigation";
 import {useSidebar} from "@/context/SidebarContext";
 import {
 	HiOutlineChevronDown,
-	HiOutlinePhoto,
 	HiOutlineEllipsisHorizontal
 } from "react-icons/hi2";
 
-import {IoSettingsOutline} from "react-icons/io5";
 import { FaUsers } from "react-icons/fa";
 import {BsPencilSquare} from "react-icons/bs";
 import { MdLibraryBooks } from "react-icons/md";
@@ -43,17 +41,6 @@ const navItems: NavItem[] = [
 		icon: <MdLibraryBooks className="w-6 h-6"/>,
 		name: "Books",
 		path: "/books"
-	},
-	{
-		icon: <IoSettingsOutline className="w-6 h-6"/>,
-		name: "Settings",
-		subItems: [
-			{
-				icon: <HiOutlinePhoto className="w-6 h-6"/>,
-				name: "New Images",
-				path: "/settings/images"
-			}
-		]
 	}
 ];
 

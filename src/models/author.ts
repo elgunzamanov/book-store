@@ -22,3 +22,9 @@ export interface AuthorPayload {
 	dateOfDeath?: string | null;
 	nationality: string;
 }
+
+export interface AuthorSummary {
+	id: number;
+	firstName: string;
+	lastName: string;
+}

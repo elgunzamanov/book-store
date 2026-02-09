@@ -940,6 +940,11 @@ td {
 	* {
 		@apply border-border outline-ring/50;
 	}
+
+	input,
+	textarea {
+		line-height: 1.25rem;
+	}
 	
 	body {
 		@apply bg-background text-foreground;

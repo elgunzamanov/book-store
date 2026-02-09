@@ -1,5 +1,5 @@
 import axios from "axios";
-import {AuthorPayload} from "@/models/author";
+import {AuthorPayload, AuthorSummary} from "@/models/author";
 import {getAuthTokens} from "@/lib/tokens/client";
 import {triggerCsrfToken} from "../security/authService";
 import {AuthorResponse} from "@/models/author";
@@ -26,6 +26,17 @@ export async function getAuthors(
 	const {accessToken, csrfToken} = await getAuthTokens();
 	return axios.get(`/api/books/authors/page/${currentPage}`, {
 		params: {pageSize, search},
+		headers: {
+			Authorization: accessToken,
+			"X-XSRF-TOKEN": csrfToken
+		}
+	}).then(res => res.data.data);
+}
+
+export async function getAllAuthors(): Promise<AuthorSummary[]> {
+	await triggerCsrfToken();
+	const {accessToken, csrfToken} = await getAuthTokens();
+	return axios.get(`/api/books/authors`, {
 		headers: {
 			Authorization: accessToken,
 			"X-XSRF-TOKEN": csrfToken
