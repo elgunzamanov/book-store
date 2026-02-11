@@ -8,7 +8,7 @@ import {FaTrash} from "react-icons/fa";
 import {AxiosError, HttpStatusCode} from "axios";
 import Badge from "@/components/ui/badge/Badge";
 import {StatusToast} from "@/components/common/StatusToast";
-import {Author} from "@/models/author";
+import {Author} from "@/models/book/author";
 import {deleteAuthor} from "@/services/book/authorService";
 
 interface AuthorDeleteModalProps {

@@ -1,5 +1,5 @@
-﻿import {Role} from "@/models/role";
-import {Response} from "@/models/common";
+﻿import {Role} from "@/models/user/role";
+import {Response} from "@/models/common/response";
 
 export interface User {
 	id: number;

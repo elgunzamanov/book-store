@@ -13,12 +13,12 @@ import RichTextEditor from "@/components/rich_text_editor";
 import {StatusToast} from "@/components/common/StatusToast";
 import DatePicker from "@/components/form/DatePicker";
 import Select from "@/components/form/Select";
-import {AuthorSummary} from "@/models/author";
+import {AuthorSummary} from "@/models/book/author";
 import getLanguageCodes from "@/lib/data/languageCodes";
 import getCurrencies from "@/lib/data/currencies";
 import MultiSelect from "@/components/form/MultiSelect";
 import {getAllAuthors} from "@/services/book/authorService";
-import {Book} from "@/models/book";
+import {Book} from "@/models/book/book";
 import {FiEdit} from "react-icons/fi";
 
 interface BookUpdateModalProps {

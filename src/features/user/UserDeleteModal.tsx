@@ -8,7 +8,7 @@ import {FaTrash} from "react-icons/fa";
 import {AxiosError, HttpStatusCode} from "axios";
 import Badge from "@/components/ui/badge/Badge";
 import {StatusToast} from "@/components/common/StatusToast";
-import {User} from "@/models/user";
+import {User} from "@/models/user/user";
 import {deleteUser} from "@/services/user/userService";
 
 interface UserDeleteModalProps {

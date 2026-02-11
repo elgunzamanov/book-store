@@ -1,5 +1,5 @@
 import {cookies} from "next/headers";
-import {AuthToken} from "@/models/token";
+import {AuthToken} from "@/models/common/token";
 import {ACCESS_TOKEN, CSRF_TOKEN} from "../configs/constant";
 
 export async function getAuthTokens(): Promise<AuthToken> {

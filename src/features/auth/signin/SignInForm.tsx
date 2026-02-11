@@ -8,74 +8,65 @@ import {FaEye, FaEyeSlash} from "react-icons/fa";
 import React, {useState} from "react";
 import {AxiosError, HttpStatusCode} from 'axios';
 import {useRouter} from 'next/navigation';
-import {signinUser} from "@/services/security/authService";
+import {signinUser} from "@/services/auth/signInService";
 import {StatusToast} from "@/components/common/StatusToast";
+import Link from "next/link";
 
 const SignInForm = () => {
 	const router = useRouter();
 	
-	const [username, setUsername] = useState('');
+	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
 	const [keepMeSignedIn, setKeepMeSignedIn] = useState(false);
 	
 	const [showPassword, setShowPassword] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [retryAfterSec, setRetryAfterSec] = React.useState(0);
+	// TODO: const [retryAfterSec, setRetryAfterSec] = React.useState(0);
 	const [, setStatus] = useState<{ message: string | null; code: HttpStatusCode | null; }>(
 		{message: null, code: null}
 	);
 	
+	function handleError(message: string, code: number = HttpStatusCode.InternalServerError) {
+		setStatus({ message, code });
+		StatusToast({
+			title: 'Error',
+			message,
+			variant: 'error',
+			isHtml: true
+		});
+	}
+	
 	const handleSignin = async (e: React.FormEvent) => {
 		e.preventDefault();
-		if (retryAfterSec > 0) return;
+		// TODO: if (retryAfterSec > 0) return;
 		
 		if (isSubmitting) return;
 		setIsSubmitting(true);
 		
+		const payload = {
+			email,
+			password,
+			keepMeSignedIn
+		};
+		
 		try {
-			const response = await signinUser(username, password, keepMeSignedIn);
+			const response = await signinUser(payload);
 			const message = response?.message;
 			const code = response?.status;
 			setStatus({message, code});
 			
 			if (code === HttpStatusCode.Ok) {
-				setRetryAfterSec(0);
+				// TODO: setRetryAfterSec(0);
 				const expiresAt = response?.data?.expiresAt;
 				sessionStorage.setItem("expiresAt", String(expiresAt));
 				router.push('/signin/2fa');
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				setStatus({
-					message: error.response?.data?.message ?? "Request failed.",
-					code: error.response?.data?.status ?? HttpStatusCode.InternalServerError
-				});
-				
-				if (error.response?.status === HttpStatusCode.TooManyRequests) {
-					setRetryAfterSec(
-						error?.response.data?.retryAfterSec ||
-						parseInt(error.response.headers["retry-after"] || "0", 10)
-					);
-				}
-				
-				StatusToast({
-					title: 'Error',
-					message: error.response?.data?.message ?? "Request failed.",
-					variant: 'error',
-					isHtml: true
-				});
+				handleError(error.response?.data?.message ?? "Request failed",
+					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
 			} else {
-				setStatus({
-					message: "An unexpected error occurred.",
-					code: HttpStatusCode.InternalServerError
-				});
-				
-				StatusToast({
-					title: 'Error',
-					message: "An unexpected error occurred.",
-					variant: 'error',
-					isHtml: true
-				});
+				handleError("An unexpected error occurred");
 			}
 		} finally {
 			setIsSubmitting(false);
@@ -105,10 +96,10 @@ const SignInForm = () => {
 									<Input
 										type="email"
 										placeholder="info@gmail.com"
-										value={username}
-										onChange={(e) => setUsername(e.target.value)}
+										value={email}
+										onChange={(e) => setEmail(e.target.value)}
 										required
-										autoComplete="username"
+										autoComplete="email"
 									/>
 								</div>
 								
@@ -119,7 +110,7 @@ const SignInForm = () => {
 									<div className="relative">
 										<Input
 											type={showPassword ? "text" : "password"}
-											placeholder="••••••••"
+											placeholder="Enter your password"
 											value={password}
 											onChange={(e) => setPassword(e.target.value)}
 											required
@@ -153,13 +144,25 @@ const SignInForm = () => {
 										type="submit"
 										variant="primary"
 										size="auth"
-										disabled={retryAfterSec > 0 || isSubmitting}
+										disabled={/* TODO: retryAfterSec > 0 || */isSubmitting}
 									>
 										{isSubmitting ? "Signing in..." : "Sign in"}
 									</Button>
 								</div>
 							</div>
 						</form>
+						
+						<div className="mt-5">
+							<p className="text-sm font-normal text-center text-gray-700 dark:text-gray-400 sm:text-start">
+								Don&apos;t have an account? {""}
+								<Link
+									href="/signup"
+									className="text-brand-500 hover:text-brand-600 dark:text-brand-400"
+								>
+									Sign Up
+								</Link>
+							</p>
+						</div>
 					</div>
 				</div>
 			</div>

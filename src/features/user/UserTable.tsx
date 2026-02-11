@@ -13,7 +13,7 @@ import Pagination from "@/components/tables/Pagination";
 import TablePageSizeSelector from "@/components/form/TablePageSizeSelector";
 import {getUsers} from "@/services/user/userService";
 import SearchBar from "@/components/form/SearchBar";
-import {User, UserResponse} from "@/models/user";
+import {User, UserResponse} from "@/models/user/user";
 import Badge from "@/components/ui/badge/Badge";
 import UserUpdateModal from "@/features/user/UserUpdateModal";
 import UserDeleteModal from "@/features/user/UserDeleteModal";

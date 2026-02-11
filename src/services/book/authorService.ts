@@ -1,12 +1,13 @@
 import axios from "axios";
-import {AuthorPayload, AuthorSummary} from "@/models/author";
+import {AuthorPayload, AuthorSummary} from "@/models/book/author";
 import {getAuthTokens} from "@/lib/tokens/client";
-import {triggerCsrfToken} from "../security/authService";
-import {AuthorResponse} from "@/models/author";
+import {triggerCsrfToken} from "@/services/auth/common";
+import {AuthorResponse} from "@/models/book/author";
 
 export async function addAuthor(payload: AuthorPayload) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.post(`/api/books/authors`, payload, {
 		withCredentials: true,
 		headers: {
@@ -24,6 +25,7 @@ export async function getAuthors(
 ): Promise<AuthorResponse> {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.get(`/api/books/authors/page/${currentPage}`, {
 		params: {pageSize, search},
 		headers: {
@@ -36,6 +38,7 @@ export async function getAuthors(
 export async function getAllAuthors(): Promise<AuthorSummary[]> {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.get(`/api/books/authors`, {
 		headers: {
 			Authorization: accessToken,
@@ -47,6 +50,7 @@ export async function getAllAuthors(): Promise<AuthorSummary[]> {
 export async function updateAuthor(id: number, payload: AuthorPayload) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.put(`/api/books/authors/${id}`, payload, {
 		withCredentials: true,
 		headers: {
@@ -60,6 +64,7 @@ export async function updateAuthor(id: number, payload: AuthorPayload) {
 export async function deleteAuthor(id: number) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.delete(`/api/books/authors/${id}`, {
 		withCredentials: true,
 		headers: {

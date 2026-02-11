@@ -3,6 +3,8 @@ import type {NextRequest} from "next/server";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN, CSRF_TOKEN, PRE_AUTH_TOKEN} from "@/lib/configs/constant";
 
+const allowedPublicRoutes = ["/signin", "/signup", "/signin/2fa"];
+
 export function middleware(request: NextRequest) {
 	const pathname = request.nextUrl.pathname;
 	const preAuthToken = request.cookies.get(PRE_AUTH_TOKEN)?.value ?? null;
@@ -13,7 +15,7 @@ export function middleware(request: NextRequest) {
 			return clearAccessTokenCookie(redirectToSignin(request));
 		}
 		
-		if (pathname.startsWith("/signin")) {
+		if (allowedPublicRoutes.some(route => pathname.startsWith(route))) {
 			return NextResponse.redirect(new URL("/", request.url));
 		}
 		
@@ -33,19 +35,15 @@ export function middleware(request: NextRequest) {
 	}
 	
 	if (!accessToken && !preAuthToken) {
-		if (pathname.startsWith("/signin/2fa") || (!pathname.startsWith("/signin"))) {
-			return redirectToSignin(request);
+		if (allowedPublicRoutes.some(route => pathname.startsWith(route))) {
+			return NextResponse.next();
 		}
+		
+		return redirectToSignin(request);
 	}
 	
 	return NextResponse.next();
 }
-
-export const config = {
-	matcher: [
-		"/((?!api|_next/|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|json|txt|xml|js|css|woff|woff2|ttf|map)$).*)"
-	]
-};
 
 function isExpired(token: string): boolean {
 	try {
@@ -75,3 +73,9 @@ function redirectToSignin(request: NextRequest) {
 function redirectToOtpVerification(request: NextRequest) {
 	return NextResponse.redirect(new URL("/signin/2fa", request.url));
 }
+
+export const config = {
+	matcher: [
+		"/((?!api|_next/|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|json|txt|xml|js|css|woff|woff2|ttf|map)$).*)"
+	]
+};

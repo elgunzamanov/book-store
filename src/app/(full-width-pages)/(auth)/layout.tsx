@@ -1,7 +1,5 @@
 import ThemeTogglerTwo from "@/components/common/ThemeTogglerTwo";
 import {ThemeProvider} from "@/context/ThemeContext";
-import Image from "next/image";
-import Link from "next/link";
 import React from "react";
 
 export default function AuthLayout({children}: { children: React.ReactNode; }) {
@@ -12,18 +10,16 @@ export default function AuthLayout({children}: { children: React.ReactNode; }) {
 					{children}
 					<div className="lg:w-1/2 w-full h-full bg-brand-950 dark:bg-white/5 lg:grid items-center hidden">
 						<div className="relative items-center justify-center  flex z-1">
-							<div className="flex flex-col items-center max-w-sm">
-								<Link href="/signin" className="block mb-4" rel="preload">
-									<Image
-										width={231}
-										height={48}
-										src="/images/logo/auth-logo.svg"
-										alt="Logo"
-									/>
-								</Link>
-								<p className="text-center text-gray-400 dark:text-white/60">
-									Book Store
-								</p>
+							<div className="flex flex-col items-center max-w-lg">
+								<div className="flex flex-col items-center max-w-lg text-center px-4">
+									<h1 className="text-4xl font-extrabold text-white dark:text-gray-100 mb-4">
+										Welcome to Book Store
+									</h1>
+									
+									<p className="text-lg text-white/80 dark:text-gray-300 mb-6">
+										Discover, read, and explore your next favorite book
+									</p>
+								</div>
 							</div>
 						</div>
 					</div>

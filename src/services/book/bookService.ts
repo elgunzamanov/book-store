@@ -1,11 +1,12 @@
 import axios from "axios";
 import {getAuthTokens} from "@/lib/tokens/client";
-import {triggerCsrfToken} from "../security/authService";
-import {BookPayload, BookResponse} from "@/models/book";
+import {triggerCsrfToken} from "@/services/auth/common";
+import {BookPayload, BookResponse} from "@/models/book/book";
 
 export async function addBook(payload: BookPayload) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.post(`/api/books`, payload, {
 		withCredentials: true,
 		headers: {
@@ -23,6 +24,7 @@ export async function getBooks(
 ): Promise<BookResponse> {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.get(`/api/books/page/${currentPage}`, {
 		params: {pageSize, search},
 		headers: {
@@ -35,6 +37,7 @@ export async function getBooks(
 export async function updateBook(id: number, payload: BookPayload) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.put(`/api/books/${id}`, payload, {
 		withCredentials: true,
 		headers: {
@@ -48,6 +51,7 @@ export async function updateBook(id: number, payload: BookPayload) {
 export async function deleteBook(id: number) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.delete(`/api/books/${id}`, {
 		withCredentials: true,
 		headers: {

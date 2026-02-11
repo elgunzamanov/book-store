@@ -1,8 +1,9 @@
 import axios from "axios";
 import {getAuthTokens} from "@/lib/tokens/client";
+import {triggerCsrfToken} from "@/services/auth/common";
+import {SignIn} from "@/models/security/signIn";
 
-export async function signinUser(username: string, password: string, keepMeSignedIn: boolean) {
-	const payload = {username, password, keepMeSignedIn};
+export async function signinUser(payload: SignIn) {
 	return axios.post(
 		`/api/auth/signin`, payload, {
 			headers: {'Content-Type': 'application/json'},
@@ -13,6 +14,7 @@ export async function signinUser(username: string, password: string, keepMeSigne
 
 export async function verifyOtp(otp: string) {
 	const payload = {otp};
+	
 	return axios.post(
 		`/api/auth/2fa/otp`, payload, {
 			headers: {'Content-Type': 'application/json'},
@@ -21,25 +23,15 @@ export async function verifyOtp(otp: string) {
 	);
 }
 
-export async function triggerCsrfToken() {
-	return axios.get(`/api/auth/csrf-token`, {
-		withCredentials: true
-	});
-}
-
 export async function signOut(): Promise<void> {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
-	
-	try {
-		await axios.post(`/api/auth/signout`, {}, {
-			withCredentials: true,
-			headers: {
-				Authorization: accessToken,
-				"X-XSRF-TOKEN": csrfToken,
-			}
-		});
-	} catch (err) {
-		console.error("Error during sign out:", err);
-	}
+
+	return axios.post(`/api/auth/signout`, {}, {
+		withCredentials: true,
+		headers: {
+			Authorization: accessToken,
+			"X-XSRF-TOKEN": csrfToken,
+		}
+	}).then(res => res.data);
 }

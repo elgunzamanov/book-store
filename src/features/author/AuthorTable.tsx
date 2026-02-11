@@ -13,7 +13,7 @@ import Pagination from "@/components/tables/Pagination";
 import TablePageSizeSelector from "@/components/form/TablePageSizeSelector";
 import {getAuthors} from "@/services/book/authorService";
 import SearchBar from "@/components/form/SearchBar";
-import {Author, AuthorResponse} from "@/models/author";
+import {Author, AuthorResponse} from "@/models/book/author";
 import AuthorAddModal from "@/features/author/AuthorAddModal";
 import AuthorUpdateModal from "@/features/author/AuthorUpdateModal";
 import AuthorDeleteModal from "./AuthorDeleteModal";

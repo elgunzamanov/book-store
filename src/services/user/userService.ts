@@ -1,20 +1,7 @@
 import axios from "axios";
-import {User, UserPayload, UserResponse} from "@/models/user";
+import {UserPayload, UserResponse} from "@/models/user/user";
 import {getAuthTokens} from "@/lib/tokens/client";
-import {triggerCsrfToken} from "../security/authService";
-
-export async function addUser(payload: User) {
-	await triggerCsrfToken();
-	const {accessToken, csrfToken} = await getAuthTokens();
-	return axios.post(`/api/users`, payload, {
-		withCredentials: true,
-		headers: {
-			Authorization: accessToken,
-			"X-XSRF-TOKEN": csrfToken,
-			"Content-Type": "application/json"
-		}
-	}).then(res => res.data);
-}
+import {triggerCsrfToken} from "@/services/auth/common";
 
 export async function getUsers(
 	currentPage: number,
@@ -23,6 +10,7 @@ export async function getUsers(
 ): Promise<UserResponse> {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.get(`/api/users/page/${currentPage}`, {
 		params: {pageSize, search},
 		headers: {
@@ -35,6 +23,7 @@ export async function getUsers(
 export async function updateUser(id: number, payload: UserPayload) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.put(`/api/users/${id}`, payload, {
 		withCredentials: true,
 		headers: {
@@ -48,6 +37,7 @@ export async function updateUser(id: number, payload: UserPayload) {
 export async function deleteUser(id: number) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
+
 	return axios.delete(`/api/users/${id}`, {
 		withCredentials: true,
 		headers: {

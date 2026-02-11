@@ -4,7 +4,7 @@ import React, {useEffect, useState} from "react";
 import {AxiosError, HttpStatusCode} from "axios";
 import Button from "@/components/ui/button/Button";
 import {useRouter} from "next/navigation";
-import {verifyOtp} from "@/services/security/authService";
+import {verifyOtp} from "@/services/auth/signInService";
 import {StatusToast} from "@/components/common/StatusToast";
 import {InputOTP, InputOTPGroup, InputOTPSlot} from "@/components/ui/input-otp";
 

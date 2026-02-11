@@ -11,7 +11,7 @@ import Form from "@/components/form/Form";
 import {updateAuthor} from "@/services/book/authorService";
 import {FiEdit} from "react-icons/fi";
 import {StatusToast} from "@/components/common/StatusToast";
-import {Author} from "@/models/author";
+import {Author} from "@/models/book/author";
 import RichTextEditor from "@/components/rich_text_editor";
 import DatePicker from "@/components/form/DatePicker";
 import Select from "@/components/form/Select";

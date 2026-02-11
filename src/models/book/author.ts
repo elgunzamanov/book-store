@@ -1,4 +1,4 @@
-﻿import {Response} from "@/models/common";
+﻿import {Response} from "@/models/common/response";
 
 export interface Author {
 	id: number;

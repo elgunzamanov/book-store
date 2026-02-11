@@ -1,5 +1,5 @@
-﻿import {Response} from "@/models/common";
-import {Author} from "@/models/author";
+﻿import {Response} from "@/models/common/response";
+import {Author} from "@/models/book/author";
 
 export interface Book {
 	id: number;

@@ -13,7 +13,7 @@ import Pagination from "@/components/tables/Pagination";
 import TablePageSizeSelector from "@/components/form/TablePageSizeSelector";
 import {getBooks} from "@/services/book/bookService";
 import SearchBar from "@/components/form/SearchBar";
-import {Book, BookResponse} from "@/models/book";
+import {Book, BookResponse} from "@/models/book/book";
 import {ImageZoom} from "@/components/ui/shadcn-io/image-zoom";
 import Image from "next/image";
 import {formatPrice} from "@/lib/utils/currency";

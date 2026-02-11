@@ -1,4 +1,4 @@
-import TwoFactorAuthenticationForm from "@/features/auth/TwoFactorAuthenticationForm";
+import TwoFactorAuthenticationForm from "@/features/auth/signin/TwoFactorAuthenticationForm";
 import {Metadata} from "next";
 
 export const metadata: Metadata = {

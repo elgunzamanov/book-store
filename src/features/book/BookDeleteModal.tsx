@@ -8,7 +8,7 @@ import {FaTrash} from "react-icons/fa";
 import {AxiosError, HttpStatusCode} from "axios";
 import Badge from "@/components/ui/badge/Badge";
 import {StatusToast} from "@/components/common/StatusToast";
-import {Book} from "@/models/book";
+import {Book} from "@/models/book/book";
 import { deleteBook } from "@/services/book/bookService";
 
 interface BookDeleteModalProps {
