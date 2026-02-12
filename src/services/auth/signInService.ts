@@ -1,7 +1,7 @@
 import axios from "axios";
 import {getAuthTokens} from "@/lib/tokens/client";
 import {triggerCsrfToken} from "@/services/auth/common";
-import {SignIn} from "@/models/security/signIn";
+import {SignIn} from "@/models/auth/signIn";
 
 export async function signinUser(payload: SignIn) {
 	return axios.post(
