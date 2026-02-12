@@ -19,6 +19,7 @@ import getLanguageCodes from "@/lib/data/languageCodes";
 import getCurrencies from "@/lib/data/currencies";
 import MultiSelect from "@/components/form/MultiSelect";
 import {getAllAuthors} from "@/services/book/authorService";
+import {handleError} from "@/lib/utils/handleError";
 
 interface BookAddModalProps {
 	formFieldId: string;
@@ -59,16 +60,6 @@ const BookAddModal: FC<BookAddModalProps> = ({formFieldId, className, onChange})
 		closeModal();
 		setStatus({message: null, code: null});
 	};
-	
-	function handleError(message: string, code: number = HttpStatusCode.InternalServerError) {
-		setStatus({ message, code });
-		StatusToast({
-			title: 'Error',
-			message,
-			variant: 'error',
-			isHtml: true
-		});
-	}
 	
 	const handleSubmit = async () => {
 		if (isSubmitting) return;
@@ -121,10 +112,10 @@ const BookAddModal: FC<BookAddModalProps> = ({formFieldId, className, onChange})
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				handleError(error.response?.data?.message ?? "Request failed",
+				handleError(useState, error.response?.data?.message ?? "Request failed",
 					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
 			} else {
-				handleError("An unexpected error occurred");
+				handleError(useState, "An unexpected error occurred");
 			}
 		} finally {
 			setIsSubmitting(false);

@@ -20,6 +20,7 @@ import MultiSelect from "@/components/form/MultiSelect";
 import {getAllAuthors} from "@/services/book/authorService";
 import {Book} from "@/models/book/book";
 import {FiEdit} from "react-icons/fi";
+import { handleError } from "@/lib/utils/handleError";
 
 interface BookUpdateModalProps {
 	formFieldId: string;
@@ -67,16 +68,6 @@ const BookUpdateModal: FC<BookUpdateModalProps> = ({formFieldId, className, book
 		setStatus({message: null, code: null});
 	};
 	
-	function handleError(message: string, code: number = HttpStatusCode.InternalServerError) {
-		setStatus({ message, code });
-		StatusToast({
-			title: 'Error',
-			message,
-			variant: 'error',
-			isHtml: true
-		});
-	}
-	
 	const handleSubmit = async () => {
 		if (isSubmitting) return;
 		setIsSubmitting(true);
@@ -114,10 +105,10 @@ const BookUpdateModal: FC<BookUpdateModalProps> = ({formFieldId, className, book
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				handleError(error.response?.data?.message ?? "Request failed",
+				handleError(setStatus, error.response?.data?.message ?? "Request failed",
 					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
 			} else {
-				handleError("An unexpected error occurred");
+				handleError(setStatus, "An unexpected error occurred");
 			}
 		} finally {
 			setIsSubmitting(false);
