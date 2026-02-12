@@ -4,13 +4,9 @@ import {triggerCsrfToken} from "./common";
 import {SignUp} from "@/models/security/signUp";
 
 export async function signUpUser(payload: SignUp) {
-	await triggerCsrfToken();
-	const {csrfToken} = await getAuthTokens();
-	
 	return axios.post(`/api/auth/signup`, payload, {
 		withCredentials: true,
 		headers: {
-			"X-XSRF-TOKEN": csrfToken,
 			"Content-Type": "application/json"
 		}
 	}).then(res => res.data);
