@@ -10,6 +10,7 @@ import Button from "@/components/ui/button/Button";
 import {AxiosError, HttpStatusCode} from "axios";
 import {StatusToast} from "@/components/common/StatusToast";
 import {signUpUser} from "@/services/auth/signUpService";
+import {handleError} from "@/lib/utils/handleError";
 
 export default function SignUpForm() {
 	const [firstName, setFirstName] = useState('');
@@ -24,16 +25,6 @@ export default function SignUpForm() {
 	const [, setStatus] = useState<{ message: string | null; code: HttpStatusCode | null; }>(
 		{message: null, code: null}
 	);
-	
-	function handleError(message: string, code: number = HttpStatusCode.InternalServerError) {
-		setStatus({message, code});
-		StatusToast({
-			title: 'Error',
-			message,
-			variant: 'error',
-			isHtml: true
-		});
-	}
 	
 	const handleSignup = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -68,10 +59,10 @@ export default function SignUpForm() {
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				handleError(error.response?.data?.message ?? "Request failed",
+				handleError(setStatus, error.response?.data?.message ?? "Request failed",
 					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
 			} else {
-				handleError("An unexpected error occurred");
+				handleError(setStatus, "An unexpected error occurred");
 			}
 		} finally {
 			setIsSubmitting(false);

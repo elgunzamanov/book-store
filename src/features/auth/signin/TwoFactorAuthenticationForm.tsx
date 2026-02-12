@@ -5,8 +5,8 @@ import {AxiosError, HttpStatusCode} from "axios";
 import Button from "@/components/ui/button/Button";
 import {useRouter} from "next/navigation";
 import {verifyOtp} from "@/services/auth/signInService";
-import {StatusToast} from "@/components/common/StatusToast";
 import {InputOTP, InputOTPGroup, InputOTPSlot} from "@/components/ui/input-otp";
+import {handleError} from "@/lib/utils/handleError";
 
 const TwoFactorAuthenticationForm = () => {
 	const router = useRouter();
@@ -72,36 +72,10 @@ const TwoFactorAuthenticationForm = () => {
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				setStatus({
-					message: error.response?.data?.message ?? "Request failed.",
-					code: error.response?.data?.status ?? HttpStatusCode.InternalServerError
-				});
-				
-				if (error.response?.status === HttpStatusCode.TooManyRequests) {
-					setRetryAfterSec(
-						error?.response.data?.retryAfterSec ||
-						parseInt(error.response.headers["retry-after"] || "0", 10)
-					);
-				}
-				
-				StatusToast({
-					title: 'Error',
-					message: error.response?.data?.message ?? "Request failed.",
-					variant: 'error',
-					isHtml: true
-				});
+				handleError(setStatus, error.response?.data?.message ?? "Request failed",
+					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
 			} else {
-				setStatus({
-					message: "An unexpected error occurred.",
-					code: HttpStatusCode.InternalServerError
-				});
-				
-				StatusToast({
-					title: 'Error',
-					message: "An unexpected error occurred.",
-					variant: 'error',
-					isHtml: true
-				});
+				handleError(setStatus, "An unexpected error occurred");
 			}
 		} finally {
 			setIsSubmitting(false);
