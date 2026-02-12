@@ -64,30 +64,57 @@ const UserTable = () => {
 						<TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
 							{data?.content?.map((user) => (
 								<TableRow key={user.id} className="divide-x divide-gray-200 dark:divide-white/[0.05]">
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{user.firstName}</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{user.lastName}</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{user.email}</TableCell>
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{user.isVerified ? <Badge color="success">Yes</Badge> : <Badge color="error">No</Badge>}
+										{user.firstName}
 									</TableCell>
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{user.isEnabled ? <Badge color="success">Yes</Badge> : <Badge color="error">No</Badge>}
+										{user.lastName}
 									</TableCell>
+
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{(user.roles?.length ?? 0) > 0
-											? user.roles.map((role, idx) => (
-												<div key={idx} className="m-1">
-													<Badge color="info">{role.name}</Badge>
-												</div>
-											))
-											: "No Role"}
+										{user.email}
 									</TableCell>
+									
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{
+											user.isVerified
+												? <Badge color="success">Yes</Badge>
+												: <Badge color="error">No</Badge>
+										}
+									</TableCell>
+
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{
+											user.isEnabled
+												? <Badge color="success">Yes</Badge>
+												: <Badge color="error">No</Badge>
+										}
+									</TableCell>
+
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{
+											(user.roles?.length ?? 0) > 0
+												? user.roles.map((role, idx) => (
+													<div key={idx} className="m-1">
+														<Badge color="info">{role.name}</Badge>
+													</div>
+												))
+												: "No Role"
+										}
+									</TableCell>
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-										<UserUpdateModal formFieldId="user_update" user={user} onChange={handleTableRefresh}/>
-										<UserDeleteModal user={user} onChange={handleTableRefresh}/>
+										<UserUpdateModal
+											formFieldId="user_update"
+											user={user}
+											onChange={handleTableRefresh}
+										/>
+										
+										<UserDeleteModal
+											user={user}
+											onChange={handleTableRefresh}
+										/>
 									</TableCell>
 								</TableRow>
 							))}
@@ -100,9 +127,13 @@ const UserTable = () => {
 						<div className="px-4 py-6 text-gray-500 text-center dark:text-gray-400">
 							Showing {start} to {end} of {data?.totalElements ?? 0} entries
 						</div>
+						
 						<div className="p-4 border-b border-gray-100 dark:border-white/[0.05]">
-							<Pagination onPageChange={handlePageChange} currentPage={currentPage}
-											totalPages={data?.totalPages ?? 0}/>
+							<Pagination
+								onPageChange={handlePageChange}
+								currentPage={currentPage}
+								totalPages={data?.totalPages ?? 0}
+							/>
 						</div>
 					</div>
 				</div>

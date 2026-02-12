@@ -10,7 +10,6 @@ import BookUpdateModal from "@/features/book/BookUpdateModal";
 import BookDeleteModal from "@/features/book/BookDeleteModal";
 import {getBooks} from "@/services/book/bookService";
 import {usePaginatedTable} from "@/hooks/usePaginatedTable";
-import {ImageZoom} from "@/components/ui/shadcn-io/image-zoom";
 import Image from "next/image";
 import {formatPrice} from "@/lib/utils/currency";
 
@@ -71,37 +70,67 @@ const BookTable = () => {
 							{data?.content?.map((book) => (
 								<TableRow key={book.id} className="divide-x divide-gray-200 dark:divide-white/[0.05]">
 									<TableCell className="px-3 py-2 text-gray-500 text-center text-theme-md dark:text-gray-400">
-										<ImageZoom zoomMargin={100}>
-											<Image
-												src={book.coverImageUrl ?? ""}
-												alt={book.title ?? "Cover image"}
-												width={180}
-												height={180}
-												className="rounded-md object-cover w-[180px] h-[180px] sm:w-[140px] sm:h-[140px] xs:w-[100px] xs:h-[100px]"
-												unoptimized
-											/>
-										</ImageZoom>
+										<Image
+											src={book.coverImageUrl ?? ""}
+											alt={book.title ?? "Cover image"}
+											width={180}
+											height={180}
+											className="rounded-md object-cover w-[180px] h-[180px] sm:w-[140px] sm:h-[140px] xs:w-[100px] xs:h-[100px]"
+											unoptimized
+										/>
 									</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{book.title}</TableCell>
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{(book.authors?.length ?? 0) > 0 ? book.authors.map(a => `${a.firstName} ${a.lastName}`).join(", ") : "No Author"}
+										{book.title}
 									</TableCell>
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{book.publicationDate ? new Date(book.publicationDate).toLocaleDateString("en-US", {
-											year: "numeric",
-											month: "long",
-											day: "numeric"
-										}) : "N/A"}
+										{
+											(book.authors?.length ?? 0) > 0
+											? book.authors
+												.map(a => `${a.firstName} ${a.lastName}`)
+												.join(", ")
+											: "No Author"
+										}
 									</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{formatPrice(book.price, book.currency)}</TableCell>
+
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{book.stockQuantity > 5 ? `In stock: ${book.stockQuantity} copies` : book.stockQuantity > 0 ? `Only ${book.stockQuantity} left` : "Out of stock"}
+										{
+											book.publicationDate
+												? new Date(book.publicationDate)
+													.toLocaleDateString("en-US", {
+														year: "numeric",
+														month: "long",
+														day: "numeric"
+													})
+												: "N/A"
+										}
 									</TableCell>
+									
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{formatPrice(book.price, book.currency)}
+									</TableCell>
+
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{
+											book.stockQuantity > 5
+												? `In stock: ${book.stockQuantity} copies` : book.stockQuantity > 0
+													? `Only ${book.stockQuantity} left`
+													: "Out of stock"
+										}
+									</TableCell>
+
 									<TableCell className="px-5 py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-										<BookUpdateModal formFieldId="book_update" book={book} onChange={handleTableRefresh}/>
-										<BookDeleteModal book={book} onChange={handleTableRefresh}/>
+										<BookUpdateModal
+											formFieldId="book_update"
+											book={book}
+											onChange={handleTableRefresh}
+										/>
+										
+										<BookDeleteModal
+											book={book}
+											onChange={handleTableRefresh}
+										/>
 									</TableCell>
 								</TableRow>
 							))}
@@ -114,9 +143,13 @@ const BookTable = () => {
 						<div className="px-4 py-6 text-gray-500 text-center dark:text-gray-400">
 							Showing {start} to {end} of {data?.totalElements ?? 0} entries
 						</div>
+						
 						<div className="p-4 border-b border-gray-100 dark:border-white/[0.05]">
-							<Pagination onPageChange={handlePageChange} currentPage={currentPage}
-											totalPages={data?.totalPages ?? 0}/>
+							<Pagination
+								onPageChange={handlePageChange}
+								currentPage={currentPage}
+								totalPages={data?.totalPages ?? 0}
+							/>
 						</div>
 					</div>
 				</div>

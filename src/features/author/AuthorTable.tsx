@@ -54,7 +54,8 @@ const AuthorTable = () => {
 					<Table>
 						<TableHeader className="border-b border-gray-100 dark:border-white/[0.05]">
 							<TableRow>
-								{["First Name", "Last Name", "Date of Birth", "Date of Death", "Nationality", "Actions"].map((header) => (
+								{["First Name", "Last Name", "Date of Birth", "Date of Death", "Nationality", "Actions"]
+									.map((header) => (
 									<TableCell
 										key={header}
 										isHeader
@@ -69,20 +70,37 @@ const AuthorTable = () => {
 						<TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
 							{data?.content?.map((author) => (
 								<TableRow key={author.id} className="divide-x divide-gray-200 dark:divide-white/[0.05]">
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{author.firstName}</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{author.lastName}</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{author.dateOfBirth}</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{author.dateOfDeath ?? "Alive"}</TableCell>
-									<TableCell
-										className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">{author.nationality}</TableCell>
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{author.firstName}
+									</TableCell>
+									
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{author.lastName}
+									</TableCell>
+
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{author.dateOfBirth}
+									</TableCell>
+
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{author.dateOfDeath ?? "Alive"}
+									</TableCell>
+
+									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
+										{author.nationality}
+									</TableCell>
+
 									<TableCell className="px-5 py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-										<AuthorUpdateModal formFieldId="author_update" author={author}
-																 onChange={handleTableRefresh}/>
-										<AuthorDeleteModal author={author} onChange={handleTableRefresh}/>
+										<AuthorUpdateModal
+											formFieldId="author_update"
+											author={author}
+											onChange={handleTableRefresh}
+										/>
+										
+										<AuthorDeleteModal
+											author={author}
+											onChange={handleTableRefresh}
+										/>
 									</TableCell>
 								</TableRow>
 							))}
@@ -95,9 +113,13 @@ const AuthorTable = () => {
 						<div className="px-4 py-6 text-gray-500 text-center dark:text-gray-400">
 							Showing {start} to {end} of {data?.totalElements ?? 0} entries
 						</div>
+						
 						<div className="p-4 border-b border-gray-100 dark:border-white/[0.05]">
-							<Pagination onPageChange={handlePageChange} currentPage={currentPage}
-											totalPages={data?.totalPages ?? 0}/>
+							<Pagination
+								onPageChange={handlePageChange}
+								currentPage={currentPage}
+								totalPages={data?.totalPages ?? 0}
+							/>
 						</div>
 					</div>
 				</div>

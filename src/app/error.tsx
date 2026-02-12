@@ -4,24 +4,50 @@ import Image from "next/image";
 import Link from "next/link";
 import GridShape from "@/components/common/GridShape";
 
-export default function Error({error}: { error: Error; reset: () => void }) {
+interface ErrorContent {
+	img: string;
+	imgDark: string;
+	title: string;
+	message: string;
+}
+
+const errorMap: Record<number, ErrorContent> = {
+	500: {
+		img: "/images/error/500.svg",
+		imgDark: "/images/error/500-dark.svg",
+		title: "ERROR",
+		message: "An unexpected error occurred!",
+	},
+	503: {
+		img: "/images/error/503.svg",
+		imgDark: "/images/error/503-dark.svg",
+		title: "Service Unavailable",
+		message: "Server is temporarily unavailable. Please try again later.",
+	},
+};
+
+export default function Error({error}: { error: unknown }) {
+	const statusCode = (error as { statusCode?: number })?.statusCode || 500;
+	
+	const errorContent = errorMap[statusCode] ?? errorMap[500];
+	
 	return (
 		<div className="relative flex flex-col items-center justify-center min-h-screen p-6 overflow-hidden z-1">
 			<GridShape/>
 			<div className="mx-auto w-full max-w-[472px] text-center">
 				<h1 className="mb-8 font-bold text-gray-800 text-title-md dark:text-white/90 xl:text-title-2xl">
-					ERROR
+					{errorContent.title}
 				</h1>
 				
 				<Image
-					src="/images/error/500.svg"
+					src={errorContent.img}
 					alt="Error"
 					className="dark:hidden"
 					width={472}
 					height={152}
 				/>
 				<Image
-					src="/images/error/500-dark.svg"
+					src={errorContent.imgDark}
 					alt="Error"
 					className="hidden dark:block"
 					width={472}
@@ -29,7 +55,7 @@ export default function Error({error}: { error: Error; reset: () => void }) {
 				/>
 				
 				<p className="mt-10 mb-6 text-base text-gray-700 dark:text-gray-400 sm:text-lg">
-					{error?.message || "An unexpected error occurred!"}
+					{errorContent.message}
 				</p>
 				
 				<div className="flex gap-3 justify-center">
