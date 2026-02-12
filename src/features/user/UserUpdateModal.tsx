@@ -16,6 +16,7 @@ import { Role } from "@/models/user/role";
 import Checkbox from "@/components/form/input/Checkbox";
 import {getAllRoles} from "@/services/user/roleService";
 import MultiSelect from "@/components/form/MultiSelect";
+import { handleError } from "@/lib/utils/handleError";
 
 interface UserUpdateModalProps {
 	formFieldId: string;
@@ -57,16 +58,6 @@ const UserUpdateModal: FC<UserUpdateModalProps> = (
 		setStatus({message: null, code: null});
 	};
 	
-	function handleError(message: string, code: number = HttpStatusCode.InternalServerError) {
-		setStatus({ message, code });
-		StatusToast({
-			title: 'Error',
-			message,
-			variant: 'error',
-			isHtml: true
-		});
-	}
-	
 	const handleSubmit = async () => {
 		if (isSubmitting) return;
 		setIsSubmitting(true);
@@ -97,10 +88,10 @@ const UserUpdateModal: FC<UserUpdateModalProps> = (
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				handleError(error.response?.data?.message ?? "Request failed",
+				handleError(setStatus, error.response?.data?.message ?? "Request failed",
 					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
 			} else {
-				handleError("An unexpected error occurred");
+				handleError(setStatus, "An unexpected error occurred");
 			}
 		} finally {
 			setIsSubmitting(false);

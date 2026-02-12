@@ -10,6 +10,7 @@ import Badge from "@/components/ui/badge/Badge";
 import {StatusToast} from "@/components/common/StatusToast";
 import {User} from "@/models/user/user";
 import {deleteUser} from "@/services/user/userService";
+import {handleError} from "@/lib/utils/handleError";
 
 interface UserDeleteModalProps {
 	user: User;
@@ -27,16 +28,6 @@ const UserDeleteModal: FC<UserDeleteModalProps> = ({user, onChange}) => {
 		closeModal();
 		setStatus({message: null, code: null});
 	};
-	
-	function handleError(message: string, code: number = HttpStatusCode.InternalServerError) {
-		setStatus({ message, code });
-		StatusToast({
-			title: 'Error',
-			message,
-			variant: 'error',
-			isHtml: true
-		});
-	}
 	
 	const handleClick = async () => {
 		if (isSubmitting) return;
@@ -59,10 +50,10 @@ const UserDeleteModal: FC<UserDeleteModalProps> = ({user, onChange}) => {
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				handleError(error.response?.data?.message ?? "Request failed",
+				handleError(setStatus, error.response?.data?.message ?? "Request failed",
 					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
 			} else {
-				handleError("An unexpected error occurred");
+				handleError(setStatus, "An unexpected error occurred");
 			}
 		} finally {
 			setIsSubmitting(false);
