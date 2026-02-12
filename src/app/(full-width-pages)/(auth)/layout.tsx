@@ -1,6 +1,7 @@
 import ThemeTogglerTwo from "@/components/common/ThemeTogglerTwo";
 import {ThemeProvider} from "@/context/ThemeContext";
 import React from "react";
+import Image from "next/image";
 
 export default function AuthLayout({children}: { children: React.ReactNode; }) {
 	return (
@@ -19,6 +20,23 @@ export default function AuthLayout({children}: { children: React.ReactNode; }) {
 									<p className="text-lg text-white/80 dark:text-gray-300 mb-6">
 										Discover, read, and explore your next favorite book
 									</p>
+									
+									<Image
+										className="
+											rounded-2xl
+											border
+											border-gray-600
+											shadow-xl
+											hover:scale-105
+											transition
+											duration-300
+											ease-in-out
+										"
+										src="/images/book-store.png"
+										alt="Book Store"
+										width={800}
+										height={600}
+									/>
 								</div>
 							</div>
 						</div>
