@@ -21,22 +21,16 @@ export default function AuthLayout({children}: { children: React.ReactNode; }) {
 										Discover, read, and explore your next favorite book
 									</p>
 									
-									<Image
-										className="
-											rounded-2xl
-											border
-											border-gray-600
-											shadow-xl
-											hover:scale-105
-											transition
-											duration-300
-											ease-in-out
-										"
-										src="/images/book-store.png"
-										alt="Book Store"
-										width={800}
-										height={600}
-									/>
+									<div className="relative w-full max-w-4xl aspect-[5/3] overflow-hidden">
+										<Image
+											src="/images/book-store.png"
+											alt="Book Store"
+											fill
+											priority
+											sizes="(max-width: 1024px) 100vw, 1024px"
+											className="object-cover rounded-2xl border border-gray-600 shadow-xl"
+										/>
+									</div>
 								</div>
 							</div>
 						</div>
