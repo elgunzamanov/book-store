@@ -1,6 +1,4 @@
 import axios from "axios";
-import {getAuthTokens} from "@/lib/tokens/client";
-import {triggerCsrfToken} from "./common";
 import {SignUp} from "@/models/auth/signUp";
 
 export async function signUpUser(payload: SignUp) {
@@ -21,17 +19,4 @@ export async function verifyEmail(token: string): Promise<void> {
 			withCredentials: true,
 		}
 	);
-}
-
-export async function deleteAccount(): Promise<void> {
-	await triggerCsrfToken();
-	const {accessToken, csrfToken} = await getAuthTokens();
-	
-	return axios.delete(`/api/auth/delete-account`, {
-		withCredentials: true,
-		headers: {
-			Authorization: accessToken,
-			"X-XSRF-TOKEN": csrfToken,
-		}
-	}).then(res => res.data);
 }
