@@ -10,6 +10,8 @@ import UserUpdateModal from "@/features/user/UserUpdateModal";
 import UserDeleteModal from "@/features/user/UserDeleteModal";
 import {getUsers} from "@/services/user/userService";
 import {usePaginatedTable} from "@/hooks/usePaginatedTable";
+import {useUserContext} from "@/context/UserContext";
+import {useRouter} from "next/navigation";
 
 const UserTable = () => {
 	const {
@@ -26,6 +28,9 @@ const UserTable = () => {
 	
 	const start = data?.totalElements ? (currentPage - 1) * pageSize + 1 : 0;
 	const end = Math.min(currentPage * pageSize, data?.totalElements ?? 0);
+	
+	const {setSelectedUser} = useUserContext();
+	const router = useRouter();
 	
 	return (
 		<div
@@ -71,9 +76,17 @@ const UserTable = () => {
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{user.lastName}
 									</TableCell>
-
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{user.email}
+										<button
+											onClick={() => {
+												setSelectedUser(user);
+												router.push(`/users/${user.id}`);
+											}}
+											className="text-blue-500 hover:underline"
+										>
+											{user.email}
+										</button>
 									</TableCell>
 									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
@@ -83,7 +96,7 @@ const UserTable = () => {
 												: <Badge color="error">No</Badge>
 										}
 									</TableCell>
-
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{
 											user.isEnabled
@@ -91,13 +104,13 @@ const UserTable = () => {
 												: <Badge color="error">No</Badge>
 										}
 									</TableCell>
-
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{
 											(user.roles?.length ?? 0) > 0
 												? user.roles.map((role, idx) => (
 													<div key={idx} className="m-1">
-														<Badge color="info">{role.name}</Badge>
+														<Badge color="info">{role}</Badge>
 													</div>
 												))
 												: "No Role"

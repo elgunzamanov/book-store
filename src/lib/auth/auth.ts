@@ -3,14 +3,31 @@ import {Role} from "./role";
 
 interface JwtPayload {
 	authorities?: string;
+	email?: string;
 }
 
-export function getRoleFromAccessToken(token?: string): Role | null {
+function getClaimFromAccessToken<K extends keyof JwtPayload, T = JwtPayload[K]>(
+	token: string | undefined,
+	claimKey: K,
+	transform?: (value: JwtPayload[K]) => T
+): T | null {
 	if (!token) return null;
 	
 	const payload = jwtDecode<JwtPayload>(token);
-	if (!payload.authorities) return null;
-	const roleKey = payload.authorities.replace(/^ROLE_/, "").toUpperCase();
+	const claimValue = payload[claimKey];
 	
-	return Role[roleKey as keyof typeof Role] ?? Role.USER;
+	if (claimValue == null) return null;
+	
+	return transform ? transform(claimValue) : (claimValue as T);
+}
+
+export function getRoleFromAccessToken(token?: string): Role | null {
+	return getClaimFromAccessToken(token, "authorities", (auth) => {
+		const roleKey = auth?.replace(/^ROLE_/, "").toUpperCase();
+		return Role[roleKey as keyof typeof Role] ?? Role.USER;
+	});
+}
+
+export function getEmailFromAccessToken(token?: string): string | null {
+	return getClaimFromAccessToken(token, "email");
 }

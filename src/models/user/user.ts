@@ -1,5 +1,4 @@
-﻿import {Role} from "@/models/user/role";
-import {Response} from "@/models/common/response";
+﻿import {Response} from "@/models/common/response";
 
 export interface User {
 	id: number;
@@ -8,7 +7,7 @@ export interface User {
 	email: string;
 	isVerified: boolean;
 	isEnabled: boolean;
-	roles: Role[]
+	roles: string[]
 }
 
 export interface UserResponse extends Response {
@@ -20,5 +19,5 @@ export interface UserPayload {
 	lastName: string;
 	email: string;
 	isEnabled: boolean;
-	roles: Role[];
+	roles: string[];
 }

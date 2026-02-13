@@ -1,0 +1,23 @@
+﻿"use client";
+
+import PageBreadcrumb from "@/components/common/PageBreadCrumb";
+import User from "@/features/user/User";
+import React from "react";
+
+const LayoutClient: React.FC = () => {
+	return (
+		<div>
+			<PageBreadcrumb pageTitle="User Details" />
+			<div className="min-h-screen rounded-2xl border border-gray-200 bg-white px-2 py-3 dark:border-gray-800 dark:bg-white/[0.03] xl:px-5 xl:py-6">
+				<div className="mx-auto w-full max-w-[90vw]">
+					<h3 className="mb-4 font-semibold text-gray-800 text-theme-xl dark:text-white/90 sm:text-2xl">
+						User
+					</h3>
+					<User/>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export default LayoutClient;

@@ -54,7 +54,7 @@ const AuthorTable = () => {
 					<Table>
 						<TableHeader className="border-b border-gray-100 dark:border-white/[0.05]">
 							<TableRow>
-								{["First Name", "Last Name", "Date of Birth", "Date of Death", "Nationality", "Actions"]
+								{["Full Name", "Date of Birth", "Date of Death", "Nationality", "Actions"]
 									.map((header) => (
 									<TableCell
 										key={header}
@@ -71,11 +71,7 @@ const AuthorTable = () => {
 							{data?.content?.map((author) => (
 								<TableRow key={author.id} className="divide-x divide-gray-200 dark:divide-white/[0.05]">
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{author.firstName}
-									</TableCell>
-									
-									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{author.lastName}
+										{author.firstName + ' ' + author.lastName}
 									</TableCell>
 
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">

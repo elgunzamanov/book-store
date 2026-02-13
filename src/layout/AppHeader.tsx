@@ -5,7 +5,7 @@ import UserDropdown from "@/features/app_header/UserDropdown";
 import {useSidebar} from "@/context/SidebarContext";
 import Image from "next/image";
 import Link from "next/link";
-import React, {useState, useEffect, useRef} from "react";
+import React, {useState, useRef} from "react";
 
 const AppHeader: React.FC = () => {
 	const [isApplicationMenuOpen, setApplicationMenuOpen] = useState(false);
@@ -23,21 +23,6 @@ const AppHeader: React.FC = () => {
 		setApplicationMenuOpen(!isApplicationMenuOpen);
 	};
 	const inputRef = useRef<HTMLInputElement>(null);
-	
-	useEffect(() => {
-		const handleKeyDown = (event: KeyboardEvent) => {
-			if ((event.metaKey || event.ctrlKey) && event.key === "k") {
-				event.preventDefault();
-				inputRef.current?.focus();
-			}
-		};
-		
-		document.addEventListener("keydown", handleKeyDown);
-		
-		return () => {
-			document.removeEventListener("keydown", handleKeyDown);
-		};
-	}, []);
 	
 	return (
 		<header

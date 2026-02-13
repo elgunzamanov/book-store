@@ -5,10 +5,7 @@ import AuthorTable from "@/features/author/AuthorTable";
 
 export const metadata: Metadata = {
 	title: "Authors | Book Store",
-	description: "This is Book Store website.",
-	icons: {
-		icon: "/images/favicon.svg"
-	}
+	description: "This is Book Store website."
 };
 
 export default function Authors() {

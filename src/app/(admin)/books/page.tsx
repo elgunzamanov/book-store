@@ -8,10 +8,7 @@ import {getRoleFromAccessToken} from "@/lib/auth/auth";
 
 export const metadata: Metadata = {
 	title: "Books | Book Store",
-	description: "This is Book Store website.",
-	icons: {
-		icon: "/images/favicon.svg"
-	}
+	description: "This is Book Store website."
 };
 
 export default async function Books() {

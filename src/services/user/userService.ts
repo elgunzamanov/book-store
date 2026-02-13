@@ -10,7 +10,7 @@ export async function getUsers(
 ): Promise<UserResponse> {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
-
+	
 	return axios.get(`/api/users/page/${currentPage}`, {
 		params: {pageSize, search},
 		headers: {
@@ -23,7 +23,7 @@ export async function getUsers(
 export async function updateUser(id: number, payload: UserPayload) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
-
+	
 	return axios.put(`/api/users/${id}`, payload, {
 		withCredentials: true,
 		headers: {
@@ -37,7 +37,7 @@ export async function updateUser(id: number, payload: UserPayload) {
 export async function deleteUser(id: number) {
 	await triggerCsrfToken();
 	const {accessToken, csrfToken} = await getAuthTokens();
-
+	
 	return axios.delete(`/api/users/${id}`, {
 		withCredentials: true,
 		headers: {
