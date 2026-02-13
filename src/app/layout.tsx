@@ -20,7 +20,7 @@ export default function RootLayout(
 			<SidebarProvider>{children}</SidebarProvider>
 		</ThemeProvider>
 		<Toaster
-			position="bottom-right"
+			position="top-center"
 			toastOptions={{
 				duration: 5000,
 			}}

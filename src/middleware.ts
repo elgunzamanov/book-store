@@ -1,63 +1,30 @@
-import type {NextRequest} from "next/server";
 import {NextResponse} from "next/server";
+import type {NextRequest} from "next/server";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN, CSRF_TOKEN, PRE_AUTH_TOKEN} from "@/lib/configs/constant";
-import {hasPermission, Method, Role} from "@/lib/permissions";
 
 const allowedPublicRoutes = ["/signin", "/signup", "/signin/2fa"];
 
 export function middleware(request: NextRequest) {
 	const pathname = request.nextUrl.pathname;
-	
-	const preAuthToken =
-		request.cookies.get(PRE_AUTH_TOKEN)?.value ?? null;
-	const accessToken =
-		request.cookies.get(ACCESS_TOKEN)?.value ?? null;
+	const preAuthToken = request.cookies.get(PRE_AUTH_TOKEN)?.value ?? null;
+	const accessToken = request.cookies.get(ACCESS_TOKEN)?.value ?? null;
 	
 	if (accessToken) {
 		if (isExpired(accessToken)) {
-			return clearAccessTokenCookie(
-				redirectToSignin(request)
-			);
+			return clearAccessTokenCookie(redirectToSignin(request));
 		}
 		
-		const role = getRoleFromToken(accessToken);
-		if (!role) {
-			return clearAccessTokenCookie(
-				redirectToSignin(request)
-			);
-		}
-		
-		if (
-			allowedPublicRoutes.some(route =>
-				pathname.startsWith(route)
-			)
-		) {
-			return NextResponse.redirect(
-				new URL("/", request.url)
-			);
-		}
-		
-		if (!hasPermission(role, pathname, request.method as Method)) {
-			return NextResponse.redirect(
-				new URL("/403", request.url)
-			);
-		}
-		
-		if (preAuthToken) {
-			const res = NextResponse.next();
-			res.cookies.set(PRE_AUTH_TOKEN, "", {path: "/", maxAge: 0});
-			return res;
+		if (allowedPublicRoutes.some(route => pathname.startsWith(route))) {
+			return NextResponse.redirect(new URL("/", request.url));
 		}
 		
 		return NextResponse.next();
 	}
 	
-	if (preAuthToken && !accessToken) {
+	if (preAuthToken) {
 		if (isExpired(preAuthToken)) {
-			return clearPreAuthTokenCookie(
-				redirectToSignin(request)
-			);
+			return clearPreAuthTokenCookie(redirectToSignin(request));
 		}
 		
 		if (!pathname.startsWith("/signin/2fa")) {
@@ -68,11 +35,7 @@ export function middleware(request: NextRequest) {
 	}
 	
 	if (!accessToken && !preAuthToken) {
-		if (
-			allowedPublicRoutes.some(route =>
-				pathname.startsWith(route)
-			)
-		) {
+		if (allowedPublicRoutes.some(route => pathname.startsWith(route))) {
 			return NextResponse.next();
 		}
 		
@@ -91,17 +54,6 @@ function isExpired(token: string): boolean {
 	}
 }
 
-function getRoleFromToken(token: string): Role | null {
-	try {
-		const decoded = jwt.decode(token) as { authorities?: string } | null;
-		if (!decoded?.authorities) return null;
-		
-		return decoded.authorities.replace("ROLE_", "") as Role;
-	} catch {
-		return null;
-	}
-}
-
 function clearPreAuthTokenCookie(res: NextResponse) {
 	res.cookies.set(PRE_AUTH_TOKEN, "", {path: "/", maxAge: 0});
 	res.cookies.set(CSRF_TOKEN, "", {path: "/", maxAge: 0});
@@ -115,15 +67,11 @@ function clearAccessTokenCookie(res: NextResponse) {
 }
 
 function redirectToSignin(request: NextRequest) {
-	return NextResponse.redirect(
-		new URL("/signin", request.url)
-	);
+	return NextResponse.redirect(new URL("/signin", request.url));
 }
 
 function redirectToOtpVerification(request: NextRequest) {
-	return NextResponse.redirect(
-		new URL("/signin/2fa", request.url)
-	);
+	return NextResponse.redirect(new URL("/signin/2fa", request.url));
 }
 
 export const config = {
