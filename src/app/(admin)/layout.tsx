@@ -1,32 +1,17 @@
-"use client";
-
-import {useSidebar} from "@/context/SidebarContext";
-import AppHeader from "@/layout/AppHeader";
-import AppSidebar from "@/layout/AppSidebar";
-import Backdrop from "@/layout/Backdrop";
+import { cookies } from "next/headers";
+import { ACCESS_TOKEN } from "@/lib/configs/constant";
+import { getRoleFromAccessToken } from "@/lib/auth/auth";
+import AdminLayoutClient from "./LayoutClient";
 import React from "react";
 
-export default function AdminLayout(
-	{children}: { children: React.ReactNode; }
-) {
-	const {isExpanded, isHovered, isMobileOpen} = useSidebar();
+export default async function AdminLayout({children,}: {
+	children: React.ReactNode;
+}) {
+	const cookieStore = await cookies();
+	const token = cookieStore.get(ACCESS_TOKEN)?.value;
+	const role = getRoleFromAccessToken(token);
 	
-	const mainContentMargin = isMobileOpen
-		? "ml-0"
-		: isExpanded || isHovered
-			? "lg:ml-[290px]"
-			: "lg:ml-[90px]";
-	
-	return (
-		<>
-			<div className="min-h-screen xl:flex overflow-x-hidden">
-				<AppSidebar/>
-				<Backdrop/>
-				<div className={`flex-1 transition-all  duration-300 ease-in-out ${mainContentMargin}`}>
-					<AppHeader/>
-					<div className="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">{children}</div>
-				</div>
-			</div>
-		</>
-	);
+	return <AdminLayoutClient role={role}>
+		{children}
+	</AdminLayoutClient>;
 }

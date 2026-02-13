@@ -12,8 +12,16 @@ import {getBooks} from "@/services/book/bookService";
 import {usePaginatedTable} from "@/hooks/usePaginatedTable";
 import Image from "next/image";
 import {formatPrice} from "@/lib/utils/currency";
+import {Role} from "@/lib/auth/role";
 
-const BookTable = () => {
+interface Props {
+	role: Role | null;
+}
+
+const BookTable: React.FC<Props> = ({role}) => {
+	const headers = ["Cover Image", "Title", "Authors", "Publication Date", "Price", "Availability"];
+	if (role !== Role.USER) headers.push("Actions");
+	
 	const {
 		data,
 		currentPage,
@@ -42,11 +50,15 @@ const BookTable = () => {
 							value={searchValue}
 							onChange={setSearchValue}
 							onSearch={() => fetchData(1, pageSize, searchValue)}
+							className={role === Role.USER ? 'mr-2' : ''}
 						/>
 						
-						<div className="p-4">
-							<BookAddModal formFieldId="book_add" onChange={handleTableRefresh}/>
-						</div>
+						{
+							role !== Role.USER &&
+							<div className="p-4">
+								<BookAddModal formFieldId="book_add" onChange={handleTableRefresh}/>
+							</div>
+						}
 					</div>
 					
 					<hr className="border-gray-200 dark:border-white/[0.05]"/>
@@ -54,7 +66,7 @@ const BookTable = () => {
 					<Table>
 						<TableHeader className="border-b border-gray-100 dark:border-white/[0.05]">
 							<TableRow>
-								{["Cover Image", "Title", "Authors", "Publication Date", "Price", "Availability", "Actions"].map((header) => (
+								{headers.map((header) => (
 									<TableCell
 										key={header}
 										isHeader
@@ -87,13 +99,13 @@ const BookTable = () => {
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{
 											(book.authors?.length ?? 0) > 0
-											? book.authors
-												.map(a => `${a.firstName} ${a.lastName}`)
-												.join(", ")
-											: "No Author"
+												? book.authors
+													.map(a => `${a.firstName} ${a.lastName}`)
+													.join(", ")
+												: "No Author"
 										}
 									</TableCell>
-
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{
 											book.publicationDate
@@ -110,7 +122,7 @@ const BookTable = () => {
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{formatPrice(book.price, book.currency)}
 									</TableCell>
-
+									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{
 											book.stockQuantity > 5
@@ -119,19 +131,25 @@ const BookTable = () => {
 													: "Out of stock"
 										}
 									</TableCell>
-
-									<TableCell className="px-5 py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-										<BookUpdateModal
-											formFieldId="book_update"
-											book={book}
-											onChange={handleTableRefresh}
-										/>
-										
-										<BookDeleteModal
-											book={book}
-											onChange={handleTableRefresh}
-										/>
-									</TableCell>
+									
+									{
+										role !== Role.USER &&
+										<TableCell className="px-5 py-3 text-gray-500 text-theme-sm dark:text-gray-400">
+											<BookUpdateModal
+												formFieldId="book_update"
+												book={book}
+												onChange={handleTableRefresh}
+											/>
+											
+											{
+												role === Role.ADMIN &&
+												<BookDeleteModal
+													book={book}
+													onChange={handleTableRefresh}
+												/>
+											}
+										</TableCell>
+									}
 								</TableRow>
 							))}
 						</TableBody>

@@ -10,14 +10,16 @@ const outfit = Nunito({
 	subsets: ["latin"],
 });
 
-export default function RootLayout(
+export default async function RootLayout(
 	{children}: Readonly<{ children: React.ReactNode; }>
 ) {
 	return (
 		<html lang="en">
 		<body className={`${outfit.className} dark:bg-gray-900`}>
 		<ThemeProvider>
-			<SidebarProvider>{children}</SidebarProvider>
+			<SidebarProvider>
+				{children}
+			</SidebarProvider>
 		</ThemeProvider>
 		<Toaster
 			position="top-center"
