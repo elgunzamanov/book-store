@@ -52,7 +52,7 @@ export default function SignUpForm() {
 				
 				StatusToast({
 					title: "Success",
-					message: message || "Signup successful! Please verify your email.",
+					message: message,
 					variant: "success",
 					isHtml: true,
 				});

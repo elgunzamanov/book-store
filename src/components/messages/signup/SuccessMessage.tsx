@@ -4,7 +4,7 @@ import React from "react";
 export const SuccessMessage = () => (
 	<>
 		<FaCheckCircle className="text-lime-500 text-6xl mb-4"/>
-		<h1 className="text-2xl text-gradient-500 font-bold mb-2">Email Confirmed!</h1>
+		<h1 className="text-2xl text-gradient-500 font-bold mb-2">Email Verified!</h1>
 		<p className="text-gray-300 mb-4 max-w-lg text-center">
 			Thank you for verifying your email 🎉
 			You can now sign in to the Book Store website 🙌
