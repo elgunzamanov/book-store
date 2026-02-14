@@ -13,6 +13,8 @@ import {usePaginatedTable} from "@/hooks/usePaginatedTable";
 import Image from "next/image";
 import {formatPrice} from "@/lib/utils/currency";
 import {Role} from "@/lib/auth/role";
+import {useRouter} from "next/navigation";
+import {useBookContext} from "@/context/BookContext";
 
 interface Props {
 	role: Role | null;
@@ -36,6 +38,9 @@ const BookTable: React.FC<Props> = ({role}) => {
 	
 	const start = data?.totalElements ? (currentPage - 1) * pageSize + 1 : 0;
 	const end = Math.min(currentPage * pageSize, data?.totalElements ?? 0);
+	
+	const {setSelectedBook} = useBookContext();
+	const router = useRouter();
 	
 	return (
 		<div
@@ -93,7 +98,15 @@ const BookTable: React.FC<Props> = ({role}) => {
 									</TableCell>
 									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{book.title}
+										<button
+											onClick={() => {
+												setSelectedBook(book);
+												router.push(`/books/${book.id}`);
+											}}
+											className="text-blue-500 hover:underline"
+										>
+											{book.title}
+										</button>
 									</TableCell>
 									
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
