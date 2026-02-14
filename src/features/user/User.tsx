@@ -8,10 +8,11 @@ import {
 	XCircle,
 	BadgeCheck,
 	Calendar,
-	MoreVertical
+	MoreVertical, ArrowLeft
 } from 'lucide-react';
 import Link from "next/link";
 import {useUserContext} from '@/context/UserContext';
+import {useRouter} from "next/navigation";
 
 interface StatusBadgeProps {
 	active: boolean;
@@ -33,15 +34,29 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({active, label, icon: Icon}) =>
 );
 
 export default function User() {
-	const {selectedUser} = useUserContext();
+	const {selectedUser, setSelectedUser} = useUserContext();
+	const router = useRouter();
 	
 	if (!selectedUser) {
 		return (
-			<div
-				className="flex flex-col items-center justify-center py-12 text-slate-500 border-2 border-dashed border-slate-200 dark:border-gray-800 rounded-xl">
-				<UserIcon className="w-12 h-12 mb-4 opacity-20"/>
-				<p className="text-lg font-medium">No user selected</p>
-				<p className="text-sm">Please navigate from the Users table to view details.</p>
+			<div className="flex flex-col items-center justify-center min-h-[400px] p-8 text-center bg-slate-50 dark:bg-slate-900/50 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+				<div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-full mb-4">
+					<UserIcon className="w-12 h-12 text-slate-400 opacity-50" />
+				</div>
+				<h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No User Selected</h3>
+				<p className="text-slate-500 dark:text-slate-400 max-w-xs mx-auto mb-6">
+					Please select an user from the list to view their details.
+				</p>
+				<button
+					onClick={() => {
+						setSelectedUser(selectedUser);
+						router.push(`/users`);
+					}}
+					className="flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors font-medium"
+				>
+					<ArrowLeft className="w-4 h-4 mr-2" />
+					Back to List
+				</button>
 			</div>
 		);
 	}

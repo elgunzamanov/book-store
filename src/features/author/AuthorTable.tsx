@@ -10,6 +10,8 @@ import AuthorUpdateModal from "@/features/author/AuthorUpdateModal";
 import AuthorDeleteModal from "./AuthorDeleteModal";
 import {getAuthors} from "@/services/book/authorService";
 import {usePaginatedTable} from "@/hooks/usePaginatedTable";
+import {useRouter} from "next/navigation";
+import { useAuthorContext } from "@/context/AuthorContext";
 
 const AuthorTable = () => {
 	const {
@@ -26,6 +28,9 @@ const AuthorTable = () => {
 	
 	const start = data?.totalElements ? (currentPage - 1) * pageSize + 1 : 0;
 	const end = Math.min(currentPage * pageSize, data?.totalElements ?? 0);
+	
+	const {setSelectedAuthor} = useAuthorContext();
+	const router = useRouter();
 	
 	return (
 		<div
@@ -71,7 +76,15 @@ const AuthorTable = () => {
 							{data?.content?.map((author) => (
 								<TableRow key={author.id} className="divide-x divide-gray-200 dark:divide-white/[0.05]">
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
-										{author.firstName + ' ' + author.lastName}
+										<button
+											onClick={() => {
+												setSelectedAuthor(author);
+												router.push(`/authors/${author.id}`);
+											}}
+											className="text-blue-500 hover:underline"
+										>
+											{author.firstName + ' ' + author.lastName}
+										</button>
 									</TableCell>
 
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
