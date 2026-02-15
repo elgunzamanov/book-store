@@ -1,7 +1,7 @@
 ﻿import axios from "axios";
 import {getAuthTokens} from "@/lib/tokens/client";
-import {Role} from "@/models/user/role";
 import {triggerCsrfToken} from "@/services/auth/common";
+import {Role} from "@/models/user/role";
 
 export async function getAllRoles(): Promise<Role[]> {
 	await triggerCsrfToken();

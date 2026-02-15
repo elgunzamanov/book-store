@@ -147,7 +147,7 @@ export default function User() {
 							{selectedUser.roles && selectedUser.roles.length > 0 ? (
 								selectedUser.roles.map((role) => (
 									<div
-										key={role}
+										key={role.id}
 										className="group flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-500 transition-all duration-200 cursor-default"
 									>
 										<div
@@ -155,7 +155,7 @@ export default function User() {
 										/>
 										<span
 											className="text-sm font-semibold text-slate-700 dark:text-slate-300 group-hover:text-indigo-700 dark:group-hover:text-indigo-400">
-											{role.replace('_', ' ')}
+											{role.name.replace('_', ' ')}
 										</span>
 									</div>
 								))

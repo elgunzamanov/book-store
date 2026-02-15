@@ -12,6 +12,7 @@ import {getUsers} from "@/services/user/userService";
 import {usePaginatedTable} from "@/hooks/usePaginatedTable";
 import {useUserContext} from "@/context/UserContext";
 import {useRouter} from "next/navigation";
+import { Role } from "@/models/user/role";
 
 const UserTable = () => {
 	const {
@@ -108,9 +109,9 @@ const UserTable = () => {
 									<TableCell className="px-5 py-3 text-gray-500 text-center dark:text-gray-400">
 										{
 											(user.roles?.length ?? 0) > 0
-												? user.roles.map((role, idx) => (
-													<div key={idx} className="m-1">
-														<Badge color="info">{role}</Badge>
+												? user.roles.map((role: Role) => (
+													<div key={role.id} className="m-1">
+														<Badge color="info">{role.name}</Badge>
 													</div>
 												))
 												: "No Role"

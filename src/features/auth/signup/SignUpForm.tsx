@@ -50,6 +50,12 @@ export default function SignUpForm() {
 				const expiresAt = response?.data?.expiresAt;
 				sessionStorage.setItem("expiresAt", String(expiresAt));
 				
+				setFirstName('');
+				setLastName('');
+				setEmail('');
+				setPassword('');
+				setAcceptTerms(false);
+				
 				StatusToast({
 					title: "Success",
 					message: message,

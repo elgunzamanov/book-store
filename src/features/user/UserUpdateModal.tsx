@@ -11,12 +11,12 @@ import Form from "@/components/form/Form";
 import {updateUser} from "@/services/user/userService";
 import {FiEdit} from "react-icons/fi";
 import {StatusToast} from "@/components/common/StatusToast";
-import { User } from "@/models/user/user";
-import { Role } from "@/models/user/role";
+import {User} from "@/models/user/user";
 import Checkbox from "@/components/form/input/Checkbox";
 import {getAllRoles} from "@/services/user/roleService";
 import MultiSelect from "@/components/form/MultiSelect";
-import { handleError } from "@/lib/utils/handleError";
+import {handleError} from "@/lib/utils/handleError";
+import {Role} from "@/models/user/role";
 
 interface UserUpdateModalProps {
 	formFieldId: string;

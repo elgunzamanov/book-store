@@ -10,132 +10,110 @@ import {handleError} from "@/lib/utils/handleError";
 
 const TwoFactorAuthenticationForm = () => {
 	const router = useRouter();
-	
 	const [otp, setOtp] = useState("");
-	const [expiresAt, setExpiresAt] = useState<number | null>(null);
-	const [timeLeft, setTimeLeft] = useState(0);
+	const [timeLeft, setTimeLeft] = useState<number | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [retryAfterSec, setRetryAfterSec] = React.useState(0);
-	
-	const [, setStatus] = useState<{
-		message: string | null;
-		code: HttpStatusCode | null;
-	}>({message: null, code: null});
+	const [, setStatus] = useState<{ message: string | null; code: HttpStatusCode | null }>({message: null, code: null});
 	
 	useEffect(() => {
-		const storedExpiration = sessionStorage.getItem("expiresAt");
-		if (storedExpiration) {
-			const expiration = Number(storedExpiration);
-			setExpiresAt(expiration);
-			
-			const remaining = Math.max(
-				0,
-				Math.floor((expiration - Date.now()) / 1000)
-			);
-			setTimeLeft(remaining);
+		const expiry = sessionStorage.getItem("otpExpiry");
+		
+		if (!expiry) {
+			router.replace("/signin");
+			return;
 		}
-	}, []);
-	
-	useEffect(() => {
-		if (!expiresAt) return;
+		
+		const expiryTimestamp = Number(expiry);
+		
+		const checkAndSetTimer = () => {
+			const now = Date.now();
+			const distance = Math.ceil((expiryTimestamp - now) / 1000);
+			
+			if (distance <= 0) {
+				sessionStorage.removeItem("otpExpiry");
+				router.replace("/signin");
+				return 0;
+			}
+			return distance;
+		};
+		
+		const initial = checkAndSetTimer();
+		setTimeLeft(initial);
 		
 		const interval = setInterval(() => {
-			const remaining = Math.max(
-				0,
-				Math.floor((expiresAt - Date.now()) / 1000)
-			);
-			setTimeLeft(remaining);
-			
-			if (remaining <= 0) {
-				clearInterval(interval);
-			}
+			const current = checkAndSetTimer();
+			setTimeLeft(current);
+			if (current <= 0) clearInterval(interval);
 		}, 1000);
 		
 		return () => clearInterval(interval);
-	}, [expiresAt]);
+	}, [router]);
 	
 	const handleVerify = async (e: React.FormEvent) => {
 		e.preventDefault();
-		if (retryAfterSec > 0) return;
-		if (isSubmitting) return;
+		if (isSubmitting || !timeLeft || timeLeft <= 0) return;
 		setIsSubmitting(true);
 		
 		try {
 			const response = await verifyOtp(otp);
-			const message = response?.data?.message;
-			const code = response?.status;
-			setStatus({message, code});
-			
 			if (response?.status === HttpStatusCode.Ok) {
-				setRetryAfterSec(0);
+				sessionStorage.removeItem("otpExpiry");
 				router.replace("/");
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
-				handleError(setStatus, error.response?.data?.message ?? "Request failed",
-					error.response?.data?.status ?? HttpStatusCode.InternalServerError);
-			} else {
-				handleError(setStatus, "An unexpected error occurred");
+				handleError(setStatus, error.response?.data?.message ?? "Error", error.response?.status ?? 500);
 			}
 		} finally {
 			setIsSubmitting(false);
 		}
 	};
 	
+	const isLoaded = timeLeft !== null;
+	
 	return (
 		<div className="flex flex-col flex-1 lg:w-1/2 w-full">
 			<div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
-				<div>
-					<div className="mb-5 sm:mb-5 text-center">
-						<h1 className="mb-5 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
-							Two-Factor Authentication
-						</h1>
+				<div className="text-center mb-5">
+					<h1 className="mb-5 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
+						Two-Factor Authentication
+					</h1>
+					<p className="text-md text-gray-500 dark:text-gray-400">
+						Enter the 6-digit code sent to your email.
+					</p>
+				</div>
+				
+				<form onSubmit={handleVerify} className="space-y-6">
+					<div className="flex flex-col items-center justify-center space-y-4">
+						<InputOTP maxLength={6} onChange={(val) => setOtp(val)}>
+							<InputOTPGroup>
+								{[0, 1, 2, 3, 4, 5].map(i => <InputOTPSlot key={i} index={i}/>)}
+							</InputOTPGroup>
+						</InputOTP>
 						
-						<p className="text-md text-gray-500 dark:text-gray-400">
-							Enter the 6-digit code sent to your email.
-						</p>
+						<div className="h-6">
+							{isLoaded && (
+								<p className="text-md text-gray-500 dark:text-gray-400 text-center">
+									{timeLeft > 0
+										? `This code will expire in ${timeLeft} seconds.`
+										: "The code has expired."}
+								</p>
+							)}
+						</div>
 					</div>
 					
-					<form onSubmit={handleVerify} className="space-y-6">
-						<div className="flex flex-col items-center justify-center space-y-4">
-							<div>
-								<InputOTP maxLength={6} onChange={(val) => setOtp(val)}>
-									<InputOTPGroup>
-										<InputOTPSlot index={0}/>
-										<InputOTPSlot index={1}/>
-										<InputOTPSlot index={2}/>
-										<InputOTPSlot index={3}/>
-										<InputOTPSlot index={4}/>
-										<InputOTPSlot index={5}/>
-									</InputOTPGroup>
-								</InputOTP>
-							</div>
-							
-							<div className="text-center">
-								<p className="text-md text-gray-500 dark:text-gray-400">
-									{retryAfterSec > 0
-										? `Please wait ${retryAfterSec} seconds before retrying.`
-										: timeLeft > 0
-											? `This code will expire in ${timeLeft} seconds.`
-											: "The code has expired."
-									}
-								</p>
-							</div>
-						</div>
-						
-						<div className="flex justify-center">
-							<Button
-								type="submit"
-								className="w-xs"
-								variant="primary"
-								size="auth"
-								disabled={retryAfterSec > 0 || isSubmitting || timeLeft <= 0}
-							>
-								{isSubmitting ? "Verifying..." : "Verify"}
-							</Button>
-						</div>
-					</form>
-				</div>
+					<div className="flex justify-center">
+						<Button
+							type="submit"
+							className="w-xs"
+							variant="primary"
+							size="auth"
+							disabled={!isLoaded || isSubmitting || timeLeft <= 0}
+						>
+							{isSubmitting ? "Verifying..." : "Verify"}
+						</Button>
+					</div>
+				</form>
 			</div>
 		</div>
 	);
