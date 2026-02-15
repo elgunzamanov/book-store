@@ -3,7 +3,8 @@ import type {NextRequest} from "next/server";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN, CSRF_TOKEN, PRE_AUTH_TOKEN} from "@/lib/configs/constant";
 
-const allowedPublicRoutes = ["/signin", "/signup", "/signin/2fa"];
+const publicRoutes = ["/signin", "/signup"];
+const twoFaRoute = "/signin/2fa";
 
 export function middleware(request: NextRequest) {
 	const pathname = request.nextUrl.pathname;
@@ -15,7 +16,7 @@ export function middleware(request: NextRequest) {
 			return clearAccessTokenCookie(redirectToSignin(request));
 		}
 		
-		if (allowedPublicRoutes.some(route => pathname.startsWith(route))) {
+		if (pathname.startsWith("/signin")) {
 			return NextResponse.redirect(new URL("/", request.url));
 		}
 		
@@ -27,22 +28,18 @@ export function middleware(request: NextRequest) {
 			return clearPreAuthTokenCookie(redirectToSignin(request));
 		}
 		
-		if (!pathname.startsWith("/signin/2fa")) {
+		if (!pathname.startsWith(twoFaRoute)) {
 			return redirectToOtpVerification(request);
 		}
 		
 		return NextResponse.next();
 	}
 	
-	if (!accessToken && !preAuthToken) {
-		if (allowedPublicRoutes.some(route => pathname.startsWith(route))) {
-			return NextResponse.next();
-		}
-		
-		return redirectToSignin(request);
+	if (publicRoutes.some(route => pathname.startsWith(route))) {
+		return NextResponse.next();
 	}
 	
-	return NextResponse.next();
+	return redirectToSignin(request);
 }
 
 function isExpired(token: string): boolean {

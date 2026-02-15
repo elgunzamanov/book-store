@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import SignInForm from "@/features/auth/signin/SignInForm";
 import {Metadata} from "next";
 

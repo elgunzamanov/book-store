@@ -68,7 +68,7 @@ const TwoFactorAuthenticationForm = () => {
 			
 			if (response?.status === HttpStatusCode.Ok) {
 				setRetryAfterSec(0);
-				router.push("/");
+				router.replace("/");
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {

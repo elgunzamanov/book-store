@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import TwoFactorAuthenticationForm from "@/features/auth/signin/TwoFactorAuthenticationForm";
 import {Metadata} from "next";
 

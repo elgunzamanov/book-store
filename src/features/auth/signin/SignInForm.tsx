@@ -47,7 +47,7 @@ const SignInForm = () => {
 			if (code === HttpStatusCode.Ok) {
 				const expiresAt = response?.data?.expiresAt;
 				sessionStorage.setItem("expiresAt", String(expiresAt));
-				router.push('/signin/2fa');
+				router.replace('/signin/2fa');
 			}
 		} catch (error) {
 			if (error instanceof AxiosError) {
